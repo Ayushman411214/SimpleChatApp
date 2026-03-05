@@ -21,6 +21,8 @@ io.on("connection", (socket) => {
 
   // receive chat message from a client
   socket.on("chat message", (msg) => {
+    if (!msg || typeof msg !== 'object') return;
+
     // msg: { name: 'Alice', text: 'hello' }
     const entry = {
       id: Date.now() + "-" + Math.floor(Math.random() * 1000),
